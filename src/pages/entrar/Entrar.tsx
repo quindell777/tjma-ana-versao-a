@@ -2,8 +2,8 @@ import { ArrowRight, ShieldCheck } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { BarsSpinner, LabelInput } from '@/components/spell'
-import { AnaMark } from '@/components/three/AnaMark'
-import { JusticeScale } from '@/components/three/JusticeScale'
+import { Logo } from '@/components/brand/AnaMark'
+import { LoginArt } from '@/components/brand/LoginArt'
 import { Button } from '@/components/ui'
 
 /** Tela de entrada — sem autenticação real: qualquer envio leva ao painel. */
@@ -27,7 +27,7 @@ export function Entrar() {
             'radial-gradient(120% 80% at 50% 35%, oklch(from var(--color-brand-600) calc(l + 0.06) c h) 0%, var(--color-brand-800) 45%, oklch(from var(--color-brand-900) calc(l - 0.08) c h) 100%)',
         }}
       >
-        <JusticeScale className="absolute inset-0" />
+        <LoginArt className="absolute inset-0" />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 p-12 text-paper-white">
           <p className="font-serif text-heading leading-tight tracking-[-0.66px]">
             Justiça com <em>inteligência</em>.
@@ -41,10 +41,7 @@ export function Entrar() {
       {/* Formulário */}
       <section className="flex flex-col justify-between px-8 py-10 sm:px-16">
         <div className="flex items-center gap-3">
-          <AnaMark size={40} />
-          <p className="font-serif text-[24px] leading-none">
-            Sistema <em>ANA</em>
-          </p>
+          <Logo size={40} />
         </div>
 
         <form onSubmit={submit} className="mx-auto flex w-full max-w-sm flex-col gap-5">

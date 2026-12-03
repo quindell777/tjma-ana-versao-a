@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import type { AnaState } from '@/components/three/AnaPresence'
+import type { AnaState } from '@/components/brand/AnaPresence'
 import { seedConversations, TOKEN_LIMIT, type Conversation, type Message } from '@/data/conversations'
 
 const uid = () => Math.random().toString(36).slice(2, 10)

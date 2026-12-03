@@ -1,5 +1,5 @@
 import { CopyButton, FallbackAvatar, ShimmerText, WordsStagger } from '@/components/spell'
-import { AnaMark } from '@/components/three/AnaMark'
+import { AnaMark } from '@/components/brand/AnaMark'
 import { currentUser } from '@/data/navigation'
 import type { Message, Segment } from '@/data/conversations'
 

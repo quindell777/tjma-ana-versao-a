@@ -1,7 +1,7 @@
 import { ChevronLeft, LogOut } from 'lucide-react'
 import { NavLink } from 'react-router-dom'
 import { FallbackAvatar } from '@/components/spell'
-import { AnaMark } from '@/components/three/AnaMark'
+import { AnaMark } from '@/components/brand/AnaMark'
 import { cn } from '@/lib/cn'
 import { currentUser, mainNav } from '@/data/navigation'
 

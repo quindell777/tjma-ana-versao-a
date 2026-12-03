@@ -2,7 +2,7 @@ import { ChevronDown, LogOut, Search } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { FallbackAvatar, Kbd } from '@/components/spell'
-import { AnaMark } from '@/components/three/AnaMark'
+import { Logo } from '@/components/brand/AnaMark'
 import { cn } from '@/lib/cn'
 import { currentUser, mainNav } from '@/data/navigation'
 import { CommandPalette } from './CommandPalette'
@@ -117,8 +117,7 @@ export function ShellTopo() {
       <header className="relative z-30 shrink-0 border-b border-line bg-paper-white">
         <div className="mx-auto flex h-[68px] max-w-[1440px] items-center gap-6 px-6">
           <Link to={`${BASE}/inicio`} className="flex shrink-0 items-center gap-2.5">
-            <AnaMark size={32} />
-            <span className="font-serif text-[21px] leading-none">Sistema <em>ANA</em></span>
+            <Logo size={32} />
           </Link>
 
           <nav aria-label="Principal" className="flex items-center gap-1">

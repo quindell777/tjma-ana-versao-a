@@ -1,7 +1,7 @@
 import { Check, ChevronDown, Plus, Search } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Badge, BlurReveal } from '@/components/spell'
-import { AnaPresence } from '@/components/three/AnaPresence'
+import { AnaPresence } from '@/components/brand/AnaPresence'
 import { Button } from '@/components/ui'
 import { cn } from '@/lib/cn'
 import { formatTokens } from '@/data/conversations'
