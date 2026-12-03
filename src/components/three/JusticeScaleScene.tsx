@@ -2,6 +2,7 @@ import { ContactShadows, Environment, Float, Lightformer } from '@react-three/dr
 import { Canvas, useFrame } from '@react-three/fiber'
 import { useState, useMemo, useRef } from 'react'
 import * as THREE from 'three'
+import { brandColor } from './support'
 
 /**
  * Balança da justiça modelada só com primitivas do three.js — nenhum arquivo .glb é baixado.
@@ -64,14 +65,14 @@ function Scale({ reduced }: { reduced: boolean }) {
   const right = useRef<THREE.Group>(null)
 
   const metal = useMemo(
-    () => new THREE.MeshStandardMaterial({ color: '#dbe6f0', metalness: 1, roughness: 0.22 }),
+    () => new THREE.MeshStandardMaterial({ color: brandColor('--color-brand-50', '#dbe6f0'), metalness: 1, roughness: 0.22 }),
     [],
   )
   const accent = useMemo(
-    () => new THREE.MeshStandardMaterial({ color: '#4cb3e8', metalness: 0.85, roughness: 0.2, side: THREE.DoubleSide }),
+    () => new THREE.MeshStandardMaterial({ color: brandColor('--color-brand-400', '#4cb3e8'), metalness: 0.85, roughness: 0.2, side: THREE.DoubleSide }),
     [],
   )
-  const base = useMemo(() => new THREE.MeshStandardMaterial({ color: '#1d6fb8', metalness: 0.7, roughness: 0.3 }), [])
+  const base = useMemo(() => new THREE.MeshStandardMaterial({ color: brandColor('--color-brand-700', '#1d6fb8'), metalness: 0.7, roughness: 0.3 }), [])
 
   useFrame(({ pointer, clock }) => {
     if (!beam.current) return
@@ -144,14 +145,14 @@ export default function JusticeScaleScene({ reduced }: { reduced: boolean }) {
       <directionalLight position={[4, 6, 5]} intensity={1.4} />
       <Environment resolution={256}>
         <Lightformer form="rect" intensity={4} position={[0, 5, 2]} scale={[8, 2, 1]} color="#ffffff" />
-        <Lightformer form="rect" intensity={2} position={[-5, 1, 1]} scale={[2, 6, 1]} color="#bfe3fb" />
-        <Lightformer form="rect" intensity={1.5} position={[5, 0, 1]} scale={[2, 6, 1]} color="#4cb3e8" />
-        <Lightformer form="circle" intensity={1} position={[0, -4, 3]} scale={4} color="#1d6fb8" />
+        <Lightformer form="rect" intensity={2} position={[-5, 1, 1]} scale={[2, 6, 1]} color={brandColor('--color-brand-100', '#bfe3fb')} />
+        <Lightformer form="rect" intensity={1.5} position={[5, 0, 1]} scale={[2, 6, 1]} color={brandColor('--color-brand-400', '#4cb3e8')} />
+        <Lightformer form="circle" intensity={1} position={[0, -4, 3]} scale={4} color={brandColor('--color-brand-700', '#1d6fb8')} />
       </Environment>
       <Float speed={reduced ? 0 : 1.2} rotationIntensity={reduced ? 0 : 0.15} floatIntensity={reduced ? 0 : 0.35}>
         <Scale reduced={reduced} />
       </Float>
-      <ContactShadows position={[0, -0.76, 0]} opacity={0.45} scale={6} blur={2.6} far={2} color="#0b2a40" />
+      <ContactShadows position={[0, -0.76, 0]} opacity={0.45} scale={6} blur={2.6} far={2} color={brandColor('--color-brand-900', '#0b2a40')} />
     </Canvas>
   )
 }

@@ -50,7 +50,7 @@ function Orb({ state, reduced }: { state: AnaState; reduced: boolean }) {
   })
 
   const blue = brandColor('--color-brand-500', '#1a8ad5')
-  const sky = brandColor('--color-sky-400', '#4cb3e8')
+  const sky = brandColor('--color-brand-300', '#4cb3e8')
 
   return (
     <Float speed={reduced ? 0 : 1.6} rotationIntensity={0.25} floatIntensity={0.6}>
@@ -94,8 +94,8 @@ export default function AnaOrbScene({ state, reduced }: { state: AnaState; reduc
       {/* Ambiente de reflexo feito só com Lightformers — nada é baixado da internet. */}
       <Environment resolution={256}>
         <Lightformer form="rect" intensity={3} position={[0, 4, 3]} scale={[6, 2, 1]} color="#ffffff" />
-        <Lightformer form="ring" intensity={2} position={[-4, 0, 2]} scale={3} color="#bfe3fb" />
-        <Lightformer form="rect" intensity={1.5} position={[4, -2, 2]} scale={[3, 3, 1]} color="#1d6fb8" />
+        <Lightformer form="ring" intensity={2} position={[-4, 0, 2]} scale={3} color={brandColor('--color-brand-100', '#bfe3fb')} />
+        <Lightformer form="rect" intensity={1.5} position={[4, -2, 2]} scale={[3, 3, 1]} color={brandColor('--color-brand-700', '#1d6fb8')} />
       </Environment>
       <Orb state={state} reduced={reduced} />
     </Canvas>

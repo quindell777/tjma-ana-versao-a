@@ -37,7 +37,8 @@ function deriveHue(hash: [number, number]): number {
     bytes.push((hash[1] >> (i * 8)) & 0xff);
   }
   // ANA: matiz preso ao azul amostrado da tela original (#1a8ad5 ≈ OKLCH 245°), com leve variação por nome.
-  return 240 + (bytes.reduce((a, b) => a + b, 0) % 12);
+  const base = typeof window === 'undefined' ? 240 : Number(getComputedStyle(document.documentElement).getPropertyValue('--avatar-hue')) || 240;
+  return base + (bytes.reduce((a, b) => a + b, 0) % 12);
 }
 
 function oklchToRgb(

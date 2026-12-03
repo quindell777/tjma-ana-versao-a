@@ -1,46 +1,40 @@
 /*
- * Steep — "serif analytics on warm paper"
- * Tokens de design.md. Signifier → Source Serif 4, Sohne → Inter (variável, permite 430/450/480).
+ * Sistema ANA — Versão A: Fórum — verde institucional, sans geométrica, cantos médios.
  */
-@import '@fontsource/source-serif-4/400.css';
-@import '@fontsource/source-serif-4/400-italic.css';
-@import '@fontsource-variable/inter';
+@import '@fontsource-variable/plus-jakarta-sans';
 @import 'tailwindcss';
 
 @theme static {
-  /* Neutros — amostrados das telas originais (texto #252e36, fundo #f0f1f5, linhas #e5e7e9) */
-  --color-ink-black: #222b33;
+  /* Neutros desta versão */
+  --color-ink-black: #14231d;
   --color-paper-white: #ffffff;
-  --color-mist-gray: #eef0f3;
-  --color-fog-white: #f7f8fa;
-  --color-slate-gray: #6f7884;
-  --color-ash-gray: #959ba5;
-  --color-smoke-gray: #a5abb4;
-  --color-hairline: #e5e7e9;
+  --color-mist-gray: #edf1ee;
+  --color-fog-white: #f6f8f6;
+  --color-slate-gray: #64736c;
+  --color-ash-gray: #8e9a94;
+  --color-smoke-gray: #a7b1ac;
+  --color-hairline: #e1e7e3;
 
-  /* Marca ANA — azul institucional amostrado: barra #1d84c5, avatar/WhatsApp #1a8ad5, números #1e6b9a */
-  --color-brand-50: #edf5fc;
-  --color-brand-100: #dbeaf7;
-  --color-brand-200: #b7d6ef;
-  --color-brand-300: #86bde4;
-  --color-brand-400: #4ea3db;
-  --color-brand-500: #1a8ad5;
-  --color-brand-600: #1d84c5;
-  --color-brand-700: #1e6b9a;
-  --color-brand-800: #1a5a80;
-  --color-brand-900: #133f5c;
+  /* Cor principal desta versão (escala 50–900) */
+  --color-brand-50: #ecf7f2;
+  --color-brand-100: #d3eee2;
+  --color-brand-200: #a8dcc5;
+  --color-brand-300: #74c4a3;
+  --color-brand-400: #3fa67f;
+  --color-brand-500: #1f8a64;
+  --color-brand-600: #0f7a55;
+  --color-brand-700: #0d6447;
+  --color-brand-800: #0b4f39;
+  --color-brand-900: #083a2a;
 
-  /*
-   * Azuis harmônicos (análogos ao azul da marca) — substituem o antigo laranja.
-   * sky = azul-céu claro, indigo = azul-violeta; ambos validados com o azul profundo para daltonismo.
-   */
-  --color-sky-50: #eef8fe;
-  --color-sky-100: #d8effc;
-  --color-sky-400: #4cb3e8;
-  --color-sky-600: #1f8fc9;
-  --color-indigo-50: #f1f0fd;
-  --color-indigo-400: #6d5fdc;
-  --color-indigo-700: #3f35a8;
+  /* Cores de apoio: sky = secundária, indigo = terciária (validadas para daltonismo nos gráficos). */
+  --color-sky-50: #e9f7f9;
+  --color-sky-100: #cdeef2;
+  --color-sky-400: #2aa7b8;
+  --color-sky-600: #1c8796;
+  --color-indigo-50: #f3f0fc;
+  --color-indigo-400: #8a6fd0;
+  --color-indigo-700: #5a43a3;
 
   /* Estado — verde dos indicadores "Ativo" (#1aa04f) */
   --color-success: #1aa04f;
@@ -48,8 +42,8 @@
   --color-success-700: #137a3c;
 
   /* Superfícies do app */
-  --color-canvas: #f0f1f5;
-  --color-line: #e5e7e9;
+  --color-canvas: #eef2ef;
+  --color-line: #e1e7e3;
 
   /* Tokens semânticos do shadcn → paleta ANA (componentes do registro @spell usam estes nomes) */
   --color-background: var(--color-paper-white);
@@ -67,8 +61,9 @@
   --color-ring: var(--color-brand-500);
 
   /* Famílias */
-  --font-serif: 'Signifier', 'Source Serif 4', 'Tiempos Headline', ui-serif, Georgia, serif;
-  --font-sans: 'Sohne', 'Inter Variable', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Mono', Consolas, monospace;
 
   /* Escala tipográfica */
   --text-caption: 15px;
@@ -98,11 +93,11 @@
   --font-weight-w480: 480;
 
   /* Raios */
-  --radius-image: 12px;
-  --radius-input: 16px;
-  --radius-card-sm: 16px;
-  --radius-card-elevated: 20px;
-  --radius-card: 24px;
+  --radius-image: 10px;
+  --radius-input: 10px;
+  --radius-card-sm: 12px;
+  --radius-card-elevated: 14px;
+  --radius-card: 16px;
 
   /*
    * Sombras em cores RELATIVAS: derivadas da própria paleta com `oklch(from …)`.
@@ -116,6 +111,9 @@
   --shadow-brand: 0 1px 2px 0 oklch(from var(--color-brand-700) l c h / 0.3), 0 6px 16px -6px oklch(from var(--color-brand-500) l c h / 0.55);
   --shadow-brand-soft: 0 1px 2px 0 oklch(from var(--color-brand-700) l c h / 0.1), 0 12px 32px -12px oklch(from var(--color-brand-500) l c h / 0.4);
   --shadow-avatar: 0 0 0 2px var(--color-paper-white), 0 2px 8px -2px oklch(from var(--color-brand-700) l c h / 0.5);
+
+  /* Matiz dos avatares gerados */
+  --avatar-hue: 158;
 
   /* Layout */
   --container-page: 1200px;
@@ -152,3 +150,10 @@
     outline-offset: 2px;
   }
 }
+
+/* ---------- Identidade desta versão ---------- */
+/* Títulos em sans pesada; ênfase vira cor, não itálico. */
+h1, h2, .font-serif { font-weight: 700; letter-spacing: -0.025em; }
+h1 em, h2 em, .font-serif em { font-style: normal; color: var(--color-brand-600); }
+/* Controles com cantos médios em vez de pílulas. */
+:is(button, a, label, form, input, select, textarea, [role='tablist']).rounded-full { border-radius: 10px; }

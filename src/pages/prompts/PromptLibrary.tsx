@@ -8,7 +8,7 @@ import type { Collection, Cover } from '@/data/prompts'
 /** Capas em azuis harmônicos; o texto segue a luminância da capa. */
 const covers: Record<Cover, string> = {
   navy: 'bg-brand-900 text-paper-white',
-  deep: 'bg-[#1d6fb8] text-paper-white',
+  deep: 'bg-brand-700 text-paper-white',
   brand: 'bg-brand-600 text-paper-white',
   sky: 'bg-sky-400 text-brand-900',
   indigo: 'bg-indigo-400 text-paper-white',
